@@ -357,12 +357,6 @@ export const portfolioData = {
       description: 'Competed in iQOO hackathon with hardware and software innovation',
       verified: true,
     },
-    {
-      title: 'Academic Excellence',
-      date: '2024',
-      description: 'SST: 80/80, Science: 79/80, Full marks on project submissions',
-      verified: true,
-    },
   ],
 
   learning: {
