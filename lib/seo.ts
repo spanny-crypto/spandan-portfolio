@@ -19,7 +19,7 @@ export function buildJsonLd() {
     email: `mailto:${site.email}`,
     jobTitle: 'Founder',
     description:
-      'Student, builder and founder of 6Falcon Technologies. Currently working on Janus.',
+      'Student, builder and founder of Autono Labs. Currently working on Janus.',
     knowsAbout: [
       'Software development',
       'Artificial intelligence',
@@ -33,14 +33,14 @@ export function buildJsonLd() {
       'Next.js',
     ],
     award: d.achievements.map((a) => `${a.title} (${a.date})`),
-    worksFor: { '@id': id('6falcon') },
+    worksFor: { '@id': id('autono-labs') },
     sameAs,
     mainEntityOfPage: { '@id': id('profile') },
   };
 
   const company = {
     '@type': 'Organization',
-    '@id': id('6falcon'),
+    '@id': id('autono-labs'),
     name: d.companies[0].name,
     description: d.companies[0].description,
     url: site.url,
@@ -65,7 +65,7 @@ export function buildJsonLd() {
     applicationCategory: 'BusinessApplication',
     operatingSystem: p.tech.includes('Android') ? 'Android' : 'Web',
     creator: { '@id': id('person') },
-    publisher: { '@id': id('6falcon') },
+    publisher: { '@id': id('autono-labs') },
     ...(p.links?.website ? { url: p.links.website } : {}),
     ...(p.links?.github ? { codeRepository: p.links.github } : {}),
     ...(p.features.length ? { featureList: p.features } : {}),
@@ -84,7 +84,7 @@ export function buildJsonLd() {
     '@type': 'FAQPage',
     '@id': id('faq'),
     mainEntity: [
-      ['Who is Spandan Parakh?', `Spandan Parakh is a student, builder and founder of 6Falcon Technologies. ${d.hero.subtitle}`],
+      ['Who is Spandan Parakh?', `Spandan Parakh is a student, builder and founder of Autono Labs. ${d.hero.subtitle}`],
       ['What is Spandan working on right now?', 'Spandan is currently working on Janus.'],
       ['What are Spandan Parakh\'s achievements?', d.achievements.map((a) => `${a.title} (${a.date}): ${a.description}`).join(' ')],
       ['What has Spandan built?', d.projects.filter((p) => p.id !== 'janus').map((p) => `${p.name} (${p.tagline})`).join(', ') + `, and the ${d.programmingLanguage.name} programming language.`],
@@ -130,7 +130,7 @@ export function buildJsonLd() {
 export function buildLlmsTxt(full: boolean) {
   const L: string[] = [];
   L.push(`# ${site.fullName}`, '');
-  L.push(`> ${d.hero.title} Founder of 6Falcon Technologies. Currently working on Janus.`, '');
+  L.push(`> ${d.hero.title} Founder of Autono Labs. Currently working on Janus.`, '');
   L.push(`Canonical site: ${site.url}`, `Contact: ${site.email}`, '');
   L.push('## Current status', '', '- Working on Janus.', '');
   L.push('## Achievements', '');

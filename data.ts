@@ -236,8 +236,8 @@ export const portfolioData = {
 
   companies: [
     {
-      id: '6falcon',
-      name: '6Falcon Technologies',
+      id: 'autono-labs',
+      name: 'Autono Labs',
       description: 'The umbrella company behind startup experiments and product development.',
       role: 'Founder',
       status: 'ACTIVE',
