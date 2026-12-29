@@ -1,7 +1,7 @@
 export const siteConfig = {
   url: 'https://spandanparakh.netlify.app',
   fullName: 'Spandan Parakh',
-  email: '6Falcon.business@gmail.com',
+  email: 'contact@autonogroup.com',
   photo: '/spandan.jpg',
   ogImage: '/og-image.png',
 };
@@ -289,12 +289,6 @@ export const portfolioData = {
       type: 'achievement',
     },
     {
-      year: 2023,
-      title: 'School Shark Tank',
-      description: 'Pitched startup idea to school director',
-      type: 'achievement',
-    },
-    {
       year: 2024,
       title: 'Building Falcon OS',
       description: 'Started building AI Operating System for founders with multi-agent architecture',
@@ -355,12 +349,6 @@ export const portfolioData = {
       title: 'Kumbhathon - Winner',
       date: '2023',
       description: 'Won hackathon with KumbhOS - a crowd intelligence platform for monitoring Kumbh Mela',
-      verified: true,
-    },
-    {
-      title: 'School Shark Tank - Funded',
-      date: '2023',
-      description: 'Pitched startup concept to school director and received funding for development',
       verified: true,
     },
     {
