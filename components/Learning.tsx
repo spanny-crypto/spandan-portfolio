@@ -16,7 +16,7 @@ export default function Learning({ learning }: { learning: Corner[] }) {
     <section id="learning" className="py-20 md:py-28">
       <div className="wrap">
         <SectionHead
-          index="05"
+          index="07"
           label="What I'm learning"
           title="Four corners. One builder."
           lead="A company is held up by four skills. If one corner is weak, the whole thing tilts."

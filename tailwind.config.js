@@ -1,22 +1,24 @@
 /** @type {import('tailwindcss').Config} */
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
   content: ['./components/**/*.{js,ts,jsx,tsx,mdx}', './app/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
       colors: {
-        paper: '#F3EEE4',
-        'paper-deep': '#E9E2D3',
-        ink: '#14110F',
-        'ink-soft': '#2A2622',
-        muted: '#665F55',
-        line: '#D6CDBB',
-        ember: '#B8391A',
-        verified: '#1F6B45',
-        amber: '#8A5A00',
+        paper: token('paper'),
+        'paper-deep': token('paper-deep'),
+        ink: token('ink'),
+        'ink-soft': token('ink-soft'),
+        muted: token('muted'),
+        line: token('line'),
+        ember: token('ember'),
+        verified: token('verified'),
+        amber: token('amber'),
       },
       fontFamily: {
-        display: ['Fraunces', 'Iowan Old Style', 'Georgia', 'serif'],
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        display: ['var(--font-display)', 'Iowan Old Style', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
     },
   },

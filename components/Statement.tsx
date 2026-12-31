@@ -8,7 +8,7 @@ export default function Statement() {
           <p className="display max-w-5xl text-4xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
             They call it delusional until it ships.
           </p>
-          <p className="mt-8 max-w-2xl text-lg text-paper/90">
+          <p className="mt-8 max-w-2xl text-lg text-paper">
             I have never waited to be qualified, funded or permitted. I pick a problem too big for one
             person, build the first working version, and let the product do the arguing.
           </p>

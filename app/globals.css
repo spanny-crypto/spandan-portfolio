@@ -3,6 +3,24 @@
 @import 'tailwindcss/utilities';
 
 @layer base {
+  /* Design tokens (RGB channels so Tailwind opacity modifiers work) */
+  :root {
+    --paper: 243 238 228;
+    --paper-deep: 233 226 211;
+    --ink: 20 17 15;
+    --ink-soft: 42 38 34;
+    --muted: 102 95 85;
+    --line: 214 205 187;
+    --ember: 184 57 26;
+    --verified: 31 107 69;
+    --amber: 110 68 0;
+    --font-display: 'Fraunces';
+    --font-sans: 'Inter';
+    --radius-sm: 4px;
+    --radius-md: 10px;
+    --radius-photo: 2rem;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
@@ -29,6 +47,11 @@
       scroll-behavior: auto;
     }
   }
+}
+
+@media print {
+  html, body { background: #fff !important; }
+  * { color-scheme: light; }
 }
 
 @layer components {
@@ -68,21 +91,26 @@
     @apply border-dashed border-muted text-muted;
   }
 
-  /* Scroll reveal: only hidden when JS is present, never for reduced motion */
+  /* Motion (see docs/ANIMATION_AUDIT.md). Content is never hidden: scroll
+     reveal is a 10px translate only; hero entrance is a 450ms fade. */
   .js .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform: translateY(10px);
+    transition: transform 0.5s var(--ease-out);
   }
   .js .reveal.in {
-    opacity: 1;
     transform: none;
   }
+  .hero-in {
+    animation: hero-in 0.45s var(--ease-out) both;
+  }
+  @keyframes hero-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .js .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
+    .js .reveal { transform: none; transition: none; }
+    .hero-in { animation: none; }
+    .btn { transition: none; }
+    .btn:hover { transform: none; }
   }
 }

@@ -7,7 +7,7 @@ export default function Direction({ research, challenge }: { research: any[]; ch
     <section id="direction" className="border-t border-line py-20 md:py-28">
       <div className="wrap">
         <SectionHead
-          index="06"
+          index="08"
           label="Open questions"
           title="The questions I'm working on."
           lead="Each one comes with a hypothesis I'm trying to break."

@@ -1,4 +1,5 @@
 import Reveal from './Reveal';
+import { portfolioData, siteConfig } from '@/data';
 
 const EMAIL = 'founder@autonogroup.com';
 const SUBJECT = 'Hello Spandan';
@@ -13,7 +14,7 @@ export default function Contact({ social }: { social: Record<string, string> }) 
     <footer id="contact" className="bg-ink py-24 text-paper md:py-32">
       <div className="wrap">
         <Reveal>
-          <p className="label mb-6 text-paper/70"><span aria-hidden="true">07 — </span>Contact</p>
+          <p className="label mb-6 text-paper/70"><span aria-hidden="true">09 — </span>Contact</p>
           <h2 className="display max-w-4xl text-5xl font-semibold leading-[1.02] sm:text-7xl">
             If it sounds worth building, write to me.
           </h2>
@@ -39,7 +40,21 @@ export default function Contact({ social }: { social: Record<string, string> }) 
           </p>
         </Reveal>
 
-        <div className="mt-20 flex flex-col gap-6 border-t border-paper/25 pt-8 md:flex-row md:items-center md:justify-between">
+        <p className="mt-10">
+          <a href={siteConfig.profilePdf} download className="label inline-block min-h-[44px] border-b-2 border-ember py-3 text-paper">
+            Download founder profile (PDF)
+          </a>
+          <a href="/founder/" className="label ml-6 inline-block min-h-[44px] py-3 text-paper/80">Investor profile page →</a>
+        </p>
+        {portfolioData.companyLinks.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-x-6">
+            {portfolioData.companyLinks.map((l) => (
+              <li key={l.href}><a href={l.href} className="label inline-block min-h-[44px] py-3 text-paper/80">{l.label}</a></li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-16 flex flex-col gap-6 border-t border-paper/25 pt-8 md:flex-row md:items-center md:justify-between">
           <ul className="flex flex-wrap gap-x-6 gap-y-1">
             {Object.entries(social).map(([name, href]) => (
               <li key={name}>

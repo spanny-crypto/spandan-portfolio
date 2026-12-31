@@ -32,7 +32,7 @@ export function buildJsonLd() {
       'Android development',
       'Next.js',
     ],
-    award: d.achievements.map((a) => `${a.title} (${a.date})`),
+    award: d.achievements.map((a) => `${a.award}: ${a.event}${a.year ? ` (${a.year})` : ''}`),
     worksFor: { '@id': id('autono-labs') },
     sameAs,
     mainEntityOfPage: { '@id': id('profile') },
@@ -61,7 +61,7 @@ export function buildJsonLd() {
     '@id': id(p.id),
     name: p.name,
     alternateName: p.tagline,
-    description: p.id === 'janus' ? 'Spandan is currently working on Janus.' : p.fullDescription,
+    description: p.fullDescription,
     applicationCategory: 'BusinessApplication',
     operatingSystem: p.tech.includes('Android') ? 'Android' : 'Web',
     creator: { '@id': id('person') },
@@ -85,8 +85,8 @@ export function buildJsonLd() {
     '@id': id('faq'),
     mainEntity: [
       ['Who is Spandan Parakh?', `Spandan Parakh is the founder of Autono Labs, working on ${d.hero.subtitle.toLowerCase()}`],
-      ['What is Spandan working on right now?', 'Spandan is currently working on Janus.'],
-      ['What are Spandan Parakh\'s achievements?', d.achievements.map((a) => `${a.title} (${a.date}): ${a.description}`).join(' ')],
+      ['What is Spandan working on right now?', d.janus.summary + ' ' + d.janus.role],
+      ['What are Spandan Parakh\'s achievements?', d.achievements.map((a) => `${a.award}, ${a.event}${a.year ? ` (${a.year})` : ''}.`).join(' ')],
       ['What has Spandan built?', d.projects.filter((p) => p.id !== 'janus').map((p) => `${p.name} (${p.tagline})`).join(', ') + `, and the ${d.programmingLanguage.name} programming language.`],
       ['How can I contact Spandan Parakh?', `Email ${site.email}.`],
     ].map(([q, a]) => ({
@@ -130,15 +130,15 @@ export function buildJsonLd() {
 export function buildLlmsTxt(full: boolean) {
   const L: string[] = [];
   L.push(`# ${site.fullName}`, '');
-  L.push(`> ${d.hero.title} Founder of Autono Labs. Currently working on Janus.`, '');
+  L.push(`> ${d.hero.title} Founder of Autono Labs. Currently working on Janus, a business creator for founders.`, '');
   L.push(`Canonical site: ${site.url}`, `Contact: ${site.email}`, '');
-  L.push('## Current status', '', '- Working on Janus.', '');
+  L.push('## Current status', '', `- ${d.janus.summary}`, `- Stage: ${d.janus.status}.`, '');
   L.push('## Achievements', '');
-  d.achievements.forEach((a) => L.push(`- ${a.title} (${a.date}): ${a.description}`));
+  d.achievements.forEach((a) => L.push(`- ${a.award}: ${a.event}${a.year ? ` (${a.year})` : ''}${a.project ? `, project ${a.project}` : ''}`));
   L.push('', '## Projects', '');
   d.projects.forEach((p) => {
-    L.push(full && p.id !== 'janus' ? `### ${p.name} - ${p.tagline} [${p.status}]` : `- ${p.name} [${p.status}]: ${p.id === 'janus' ? 'Currently working on Janus.' : p.description}`);
-    if (full && p.id !== 'janus') {
+    L.push(full ? `### ${p.name} - ${p.tagline} [${p.stage}]` : `- ${p.name} [${p.stage}]: ${p.description}`);
+    if (full) {
       L.push('', p.fullDescription, '');
       L.push(`Features: ${p.features.join('; ')}`, `Tech: ${p.tech.join(', ')}`);
       if (p.links?.website) L.push(`Website: ${p.links.website}`);

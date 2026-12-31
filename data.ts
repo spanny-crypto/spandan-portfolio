@@ -4,6 +4,7 @@ export const siteConfig = {
   email: 'founder@autonogroup.com',
   photo: '/spandan.jpg',
   ogImage: '/og-image.png',
+  profilePdf: '/spandan-parakh-founder-profile.pdf',
 };
 
 export const portfolioData = {
@@ -27,10 +28,12 @@ export const portfolioData = {
   projects: [
     {
       id: 'janus',
+      stage: 'Active development',
+      featured: true,
       name: 'Janus',
-      tagline: 'Currently building',
-      description: 'Working on Janus.',
-      fullDescription: 'Spandan is currently working on Janus.',
+      tagline: 'Business creator',
+      description: 'Helps founders move from an idea to a running business.',
+      fullDescription: 'Janus is a business creator that helps founders move from ideas to businesses through research, validation, strategy, product creation, marketing, execution and operations.',
       status: 'BUILDING',
       color: 'from-slate-900 to-slate-700',
       icon: '🚀',
@@ -40,6 +43,8 @@ export const portfolioData = {
     },
     {
       id: 'falcon-os',
+      stage: 'Active development',
+      featured: true,
       name: 'Falcon OS',
       tagline: 'AI Operating System for Startups',
       description: 'A founder\'s operating system. Local AI agents (CEO, CTO, CFO, CMO, COO) running on your machine. No cloud bills. No data leaving your laptop.',
@@ -65,6 +70,8 @@ export const portfolioData = {
     },
     {
       id: 'mimo',
+      stage: 'Shipped',
+      featured: false,
       name: 'Mimo',
       tagline: 'Personal Memory System',
       description: 'A local-first memory layer across your digital life. Useful context remembered and retrieved without manual organization.',
@@ -86,6 +93,8 @@ export const portfolioData = {
     },
     {
       id: 'familyhealth',
+      stage: 'Shipped',
+      featured: false,
       name: 'FamilyHealth AI',
       tagline: 'Family Nutrition Intelligence',
       description: 'Families eat together, but health is individual. One meal produces different recommendations based on each family member\'s goals and context.',
@@ -108,6 +117,8 @@ export const portfolioData = {
     },
     {
       id: 'haven',
+      stage: 'Shipped',
+      featured: true,
       name: 'Haven',
       tagline: 'Safety and Evidence Organization',
       description: 'For people dealing with online harassment, extortion, and abuse. Organize evidence into structured documentation.',
@@ -132,6 +143,8 @@ export const portfolioData = {
     },
     {
       id: 'strategy-radar',
+      stage: 'Shipped',
+      featured: false,
       name: 'Strategy Shift Radar',
       tagline: 'Competitive Intelligence Software',
       description: 'Watch for meaningful changes in competitors: pricing, products, hiring, messaging, positioning. Signal → Correlation → Strategy Shift → Action.',
@@ -154,6 +167,8 @@ export const portfolioData = {
     },
     {
       id: 'kumbhos',
+      stage: 'Shipped',
+      featured: true,
       name: 'KumbhOS / Kumbh Technology',
       tagline: 'Crowd Intelligence Platform',
       description: 'Built for Kumbh Mela. Real-time crowd density, infrastructure strain monitoring, predictive alerts. Charity work to save lives.',
@@ -176,6 +191,8 @@ export const portfolioData = {
     },
     {
       id: 'glance',
+      stage: 'Live',
+      featured: false,
       name: 'Glance',
       tagline: 'Departure Reminder System',
       description: 'Before leaving home, your phone reminds you to check important things. Simple. Solves a stupid problem nobody thinks about.',
@@ -197,6 +214,8 @@ export const portfolioData = {
     },
     {
       id: 'luma',
+      stage: 'Prototype',
+      featured: false,
       name: 'Luma',
       tagline: 'Child-Focused Phone Environment',
       description: 'A phone designed for kids. Parent authentication, family communication, Find My Phone, homework tracking, learning tools.',
@@ -220,6 +239,52 @@ export const portfolioData = {
     },
   ],
 
+  janus: {
+    summary:
+      'Janus is a business creator, built to help founders move from an idea to a running business.',
+    scope: [
+      ['Research', 'Understand the market and the competitors before committing.'],
+      ['Validation', 'Test whether the idea deserves to be built, early and cheaply.'],
+      ['Strategy', 'Decide the positioning, the route and the order of work.'],
+      ['Product creation', 'Turn the strategy into a product people can use.'],
+      ['Marketing', 'Put the product in front of the people it is for.'],
+      ['Execution', 'Carry out the real-world actions the plan calls for.'],
+      ['Operations', 'Keep the business running once it exists.'],
+    ],
+    problem:
+      'Going from idea to business means research, validation, strategy, product, marketing, execution and operations, usually spread across different people and tools.',
+    vision:
+      'One system that carries a founder through all seven stages, and only reports an action as done when there is evidence that it happened.',
+    role: 'Founder at Autono Labs. Spandan sets the product direction and builds Janus.',
+    status: 'Active development',
+    implemented: [
+      'An idea-to-business framework with separate online and physical-product routes',
+      'Research and validation workflows, including a fast first-pass validation gate and competitor analysis',
+      'Real-world operations: sending email, scheduling on a calendar, web research, supplier outreach workflows and website building',
+      'Safety controls: approvals, policies and evidence records so an action is not reported as done without proof',
+    ],
+    partial: [
+      'LinkedIn publishing, website deployment, domain registration and financial operations: built, but they depend on external accounts and permissions being connected',
+    ],
+    next: [
+      'Reading, searching and replying to email threads',
+      'Richer evidence for the early validation step',
+      'A trained model for choosing the right route',
+      'Automatic domain registration through a registrar',
+      'AI-generated images and video',
+      'Deeper support for physical products such as semiconductors',
+    ],
+    flow: ['Idea', 'Research', 'Validation', 'Strategy', 'Product', 'Marketing', 'Execution', 'Operations'],
+    taskFlow: ['Task', 'Policy and approval', 'Execution', 'External provider', 'Evidence', 'Company state'],
+  },
+
+  // Sections that stay hidden until real content exists. See docs/FOUNDER_REVIEW.md.
+  insights: [] as { title: string; summary: string; basedOn: string; href?: string }[],
+  leadership: [] as { title: string; detail: string; role: string }[],
+  writing: [] as { title: string; date: string; readingTime: string; summary: string; href: string }[],
+  beyondWork: [] as { title: string; detail: string }[],
+  companyLinks: [] as { label: string; href: string }[],
+
   programmingLanguage: {
     name: 'Arkh',
     subtitle: 'A language for building faster',
@@ -233,6 +298,7 @@ export const portfolioData = {
       'Developer experience as primary concern',
     ],
     status: 'EXPERIMENT',
+    stage: 'Experiment',
     links: {
       github: 'https://github.com/priyankanilesh/arkh',
     },
@@ -342,19 +408,43 @@ export const portfolioData = {
     },
   ],
 
+  // Fields left out (organizer, year, category, project, role, proof) were not supplied.
+  // The site only renders a field when it exists. See docs/FOUNDER_REVIEW.md.
   achievements: [
     {
-      title: 'Kumbhathon - Winner',
-      date: '2023',
-      description: 'Won hackathon with KumbhOS - a crowd intelligence platform for monitoring Kumbh Mela',
+      title: 'SparkX National AI Challenge',
+      event: 'SparkX National AI Challenge at IIT Bombay',
+      award: 'Winner',
       verified: true,
       proof: '',
     },
     {
-      title: 'iQOO Hackathon - Participant',
+      title: 'Kumbhathon',
+      event: 'Kumbhathon',
+      award: 'Winner',
+      year: '2023',
+      project: 'KumbhOS',
       date: '2023',
-      description: 'Competed in iQOO hackathon with hardware and software innovation',
+      description: 'Won with KumbhOS, a crowd intelligence platform for monitoring Kumbh Mela.',
       verified: true,
+      proof: '',
+    },
+    {
+      title: 'Hacktoberfest',
+      event: 'Hacktoberfest',
+      award: 'First Prize',
+      verified: true,
+      proof: '',
+    },
+    {
+      title: 'iQOO Hackathon',
+      event: 'iQOO Hackathon',
+      award: 'Participant',
+      year: '2023',
+      date: '2023',
+      description: 'Competed with a hardware and software innovation.',
+      verified: true,
+      proof: '',
     },
   ],
 

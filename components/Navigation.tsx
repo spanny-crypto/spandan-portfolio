@@ -3,12 +3,12 @@
 import { useState } from 'react';
 
 const links = [
-  { href: '#evidence', label: 'Evidence' },
-  { href: '#janus', label: 'Janus' },
-  { href: '#work', label: 'Work' },
-  { href: '#journey', label: 'Journey' },
-  { href: '#learning', label: 'Learning' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#janus', label: 'Janus' },
+  { href: '/#work', label: 'Projects' },
+  { href: '/#recognition', label: 'Recognition' },
+  { href: '/#journey', label: 'Journey' },
+  { href: '/founder/', label: 'Investor profile' },
+  { href: '/#contact', label: 'Contact' },
 ];
 
 export default function Navigation() {
@@ -23,7 +23,7 @@ export default function Navigation() {
         Skip to content
       </a>
       <nav aria-label="Primary" className="wrap flex h-16 items-center justify-between">
-        <a href="#top" className="display text-xl font-semibold no-underline">
+        <a href="/" className="display text-xl font-semibold no-underline">
           Spandan Parakh
         </a>
 

@@ -4,7 +4,7 @@ export default function SectionHead({
   title,
   lead,
 }: {
-  index: string;
+  index?: string;
   label: string;
   title: string;
   lead?: string;
@@ -12,7 +12,7 @@ export default function SectionHead({
   return (
     <div className="mb-12 max-w-3xl md:mb-16">
       <p className="label mb-4 text-ember">
-        <span aria-hidden="true">{index} — </span>
+        {index && <span aria-hidden="true">{index} — </span>}
         {label}
       </p>
       <h2 className="display text-4xl font-semibold leading-[1.05] sm:text-5xl">{title}</h2>

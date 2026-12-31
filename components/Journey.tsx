@@ -10,7 +10,7 @@ export default function Journey({ timeline }: { timeline: any[] }) {
     <section id="journey" className="border-t border-line py-20 md:py-28">
       <div className="wrap">
         <SectionHead
-          index="04"
+          index="06"
           label="Journey"
           title="Nine years of building, in order."
           lead="From first experiments to the company I'm building now."

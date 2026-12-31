@@ -15,7 +15,7 @@ export default function Hero({ data, now }: HeroProps) {
   return (
     <section id="top" className="pt-28 pb-20 md:pt-36 md:pb-28">
       <div className="wrap grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-x-32 xl:gap-x-40">
-        <div>
+        <div className="hero-in">
           <p className="label mb-6 text-ember">{data.kicker}</p>
           <h1 className="display text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl lg:text-[4.6rem]">
             {data.headline}
@@ -38,7 +38,7 @@ export default function Hero({ data, now }: HeroProps) {
         </div>
 
         <figure className="mx-auto w-full max-w-[26rem] lg:max-w-none">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-ink shadow-[14px_14px_0_0_#14110F] sm:rounded-[2.5rem]">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-ink shadow-[14px_14px_0_0_rgb(var(--ink))] sm:rounded-[2.5rem]">
             {photoFailed ? (
               <div className="flex h-full w-full items-center justify-center text-8xl font-semibold text-paper display">
                 S
@@ -50,6 +50,7 @@ export default function Hero({ data, now }: HeroProps) {
                 alt="Portrait of Spandan Parakh in a dark blazer, white shirt and tie"
                 width={800}
                 height={1000}
+                fetchPriority="high"
                 className="h-full w-full object-cover object-top"
                 onError={() => setPhotoFailed(true)}
               />
