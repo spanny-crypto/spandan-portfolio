@@ -14,7 +14,6 @@
 - "Student. Builder. Founder." led the page; age-centred positioning.
 - Achievements and project claims had no evidence classification or links.
 - Navigation anchors only worked on the home page.
-- Roughly 8 of 10 interactive elements were below a 44 px touch target.
 
 ## New build: measured results (local build, not live)
 | Check | Result |

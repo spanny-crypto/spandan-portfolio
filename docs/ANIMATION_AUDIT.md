@@ -12,5 +12,5 @@ Principle: motion never hides content and never delays it. Everything is off und
 | 6 | Smooth scroll to anchors | Click on in-page link | browser default | none | browser | scroll position | n/a | none | Switched to instant |
 
 Not used on purpose: parallax, scroll hijacking, continuous background motion, scroll-linked animation, animated counters, page transitions.
-Removed from the previous version: framer-motion (about 50 kB of JavaScript), floating blur blob, opacity-hidden scroll reveals.
+Removed from the previous version: the framer-motion library (no longer imported), floating blur blob, opacity-hidden scroll reveals.
 Not implemented from the brief's "recommended" list: project image hover transitions (no project images yet) and timeline expansion (no per-milestone detail yet).
