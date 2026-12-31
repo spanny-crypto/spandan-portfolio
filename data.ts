@@ -1,7 +1,7 @@
 export const siteConfig = {
   url: 'https://spandanparakh.netlify.app',
   fullName: 'Spandan Parakh',
-  email: 'contact@autonogroup.com',
+  email: 'founder@autonogroup.com',
   photo: '/spandan.jpg',
   ogImage: '/og-image.png',
 };
@@ -14,10 +14,14 @@ export const portfolioData = {
 
   hero: {
     name: 'Spandan',
-    title: 'Student. Builder. Founder.',
-    subtitle: 'Building software, companies, and experiments before I finish school.',
-    cta1: 'Explore what I\'ve built',
-    cta2: 'My story',
+    kicker: 'Founder at Autono Labs · Building Janus',
+    headline: 'I build companies by building products.',
+    description:
+      "I'm Spandan Parakh. I work at the intersection of product engineering, entrepreneurship, and applied technology — turning problems I find interesting into products I can put in people's hands.",
+    title: 'Founder at Autono Labs. Building Janus.',
+    subtitle: 'Product engineering, entrepreneurship and applied technology.',
+    cta1: 'Explore selected work',
+    cta2: 'Discover my journey',
   },
 
   projects: [
@@ -332,12 +336,6 @@ export const portfolioData = {
     },
     {
       year: 2026,
-      title: 'YC Application',
-      description: 'Applied to Y Combinator Winter 2027 with portfolio of shipped products',
-      type: 'milestone',
-    },
-    {
-      year: 2026,
       title: 'What\'s next',
       description: 'Shipping faster, learning deeper, building bigger.',
       type: 'future',
@@ -350,6 +348,7 @@ export const portfolioData = {
       date: '2023',
       description: 'Won hackathon with KumbhOS - a crowd intelligence platform for monitoring Kumbh Mela',
       verified: true,
+      proof: '',
     },
     {
       title: 'iQOO Hackathon - Participant',
@@ -359,33 +358,53 @@ export const portfolioData = {
     },
   ],
 
-  learning: {
-    engineering: [
-      'Programming: TypeScript, Kotlin, Python, Go',
-      'AI & ML: Local LLMs, Ollama, fine-tuning, prompt engineering',
-      'Software Architecture: System design, scalability, local-first',
-      'Mobile: Flutter, Jetpack Compose, Android native',
-      'Backend: Next.js, Node.js, real-time systems, databases',
-    ],
-    product: [
-      'Product Design: UX design, user research, iteration',
-      'Experimentation: A/B testing, user feedback loops',
-      'User Research: Understanding real problems, user interviews',
-      'Design Systems: Accessibility, responsive design, motion',
-    ],
-    business: [
-      'Startup Operations: Company building, go-to-market',
-      'Sales & Marketing: Understanding customer needs',
-      'Finance: Burn rate, runway, fundraising basics',
-      'Competitive Intelligence: Monitoring the landscape',
-    ],
-    human: [
-      'Psychology: Understanding motivation, behavior change',
-      'Communication: Clear writing, public speaking, storytelling',
-      'Persuasion: Making ideas compelling without manipulation',
-      'Understanding People: Empathy, user perspective',
-    ],
-  },
+  learning: [
+    {
+      id: 'engineering',
+      title: 'Engineering',
+      thesis: 'Ship systems that still work at 2 a.m.',
+      items: [
+        ['Languages', 'TypeScript, Kotlin, Python, Go'],
+        ['Local AI', 'Ollama, fine-tuning, prompt engineering'],
+        ['Architecture', 'System design, scalability, local-first'],
+        ['Mobile', 'Flutter, Jetpack Compose, Android native'],
+        ['Backend', 'Next.js, Node.js, real-time systems, databases'],
+      ],
+    },
+    {
+      id: 'product',
+      title: 'Product',
+      thesis: 'Find the real problem before writing a line.',
+      items: [
+        ['Design', 'UX, user research, iteration'],
+        ['Experiments', 'A/B tests and fast feedback loops'],
+        ['Research', 'Real problems, user interviews'],
+        ['Systems', 'Accessibility, responsive design, motion'],
+      ],
+    },
+    {
+      id: 'business',
+      title: 'Business',
+      thesis: 'A product is only a company when someone pays.',
+      items: [
+        ['Operations', 'Company building, go-to-market'],
+        ['Selling', 'Understanding customer needs'],
+        ['Finance', 'Burn rate, runway, fundraising basics'],
+        ['Intelligence', 'Monitoring the competitive landscape'],
+      ],
+    },
+    {
+      id: 'human',
+      title: 'Human',
+      thesis: 'Every product is ultimately a message to a person.',
+      items: [
+        ['Psychology', 'Motivation and behaviour change'],
+        ['Communication', 'Clear writing, public speaking, storytelling'],
+        ['Persuasion', 'Compelling without manipulation'],
+        ['Empathy', 'Seeing the problem from the user\'s side'],
+      ],
+    },
+  ],
 
   research: [
     {

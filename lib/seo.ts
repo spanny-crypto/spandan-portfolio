@@ -19,7 +19,7 @@ export function buildJsonLd() {
     email: `mailto:${site.email}`,
     jobTitle: 'Founder',
     description:
-      'Student, builder and founder of Autono Labs. Currently working on Janus.',
+      'Founder of Autono Labs, currently working on Janus. Product engineer and entrepreneur.',
     knowsAbout: [
       'Software development',
       'Artificial intelligence',
@@ -84,7 +84,7 @@ export function buildJsonLd() {
     '@type': 'FAQPage',
     '@id': id('faq'),
     mainEntity: [
-      ['Who is Spandan Parakh?', `Spandan Parakh is a student, builder and founder of Autono Labs. ${d.hero.subtitle}`],
+      ['Who is Spandan Parakh?', `Spandan Parakh is the founder of Autono Labs, working on ${d.hero.subtitle.toLowerCase()}`],
       ['What is Spandan working on right now?', 'Spandan is currently working on Janus.'],
       ['What are Spandan Parakh\'s achievements?', d.achievements.map((a) => `${a.title} (${a.date}): ${a.description}`).join(' ')],
       ['What has Spandan built?', d.projects.filter((p) => p.id !== 'janus').map((p) => `${p.name} (${p.tagline})`).join(', ') + `, and the ${d.programmingLanguage.name} programming language.`],
@@ -111,7 +111,7 @@ export function buildJsonLd() {
         '@type': 'ProfilePage',
         '@id': id('profile'),
         url: site.url,
-        name: `${site.fullName} - Student, Builder, Founder`,
+        name: `${site.fullName} - Founder at Autono Labs`,
         isPartOf: { '@id': id('website') },
         mainEntity: { '@id': id('person') },
         dateModified: new Date().toISOString().slice(0, 10),
@@ -156,7 +156,7 @@ export function buildLlmsTxt(full: boolean) {
     L.push('## Research questions', '');
     d.research.forEach((r) => L.push(`- ${r.title}: ${r.question}`));
     L.push('', '## Skills and learning', '');
-    Object.entries(d.learning).forEach(([k, v]) => L.push(`- ${k}: ${v.join('; ')}`));
+    d.learning.forEach((c) => L.push(`- ${c.title}: ${c.items.map(([a, b]) => `${a} (${b})`).join('; ')}`));
     L.push('');
   }
   L.push('## Links', '');

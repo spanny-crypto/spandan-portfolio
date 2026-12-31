@@ -3,9 +3,9 @@ import { siteConfig } from '@/data';
 import { buildJsonLd } from '@/lib/seo';
 import './globals.css';
 
-const title = 'Spandan Parakh - Student, Builder, Founder | Autono Labs';
+const title = 'Spandan Parakh - Founder at Autono Labs, building Janus';
 const description =
-  'Spandan Parakh is a student, builder and founder of Autono Labs. Winner of Kumbhathon 2023, creator of Falcon OS, Mimo, Haven and the Arkh language. Currently working on Janus.';
+  'Spandan Parakh is the founder of Autono Labs and is currently working on Janus. Product engineer and entrepreneur: Kumbhathon 2023 winner, builder of Falcon OS, Mimo, Haven and the Arkh programming language.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     description,
     firstName: 'Spandan',
     lastName: 'Parakh',
-    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: 'Spandan Parakh - Student, Builder, Founder' }],
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: 'Spandan Parakh - Founder at Autono Labs, building Janus' }],
   },
   twitter: { card: 'summary_large_image', title, description, images: [siteConfig.ogImage] },
   icons: { icon: '/favicon.svg' },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#FAFAFA',
+  themeColor: '#F3EEE4',
 };
 
 export default function RootLayout({
@@ -51,9 +51,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="UTF-8" />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />
         <script
           type="application/ld+json"
@@ -69,11 +70,11 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-bg">
+      <body>
         {children}
       </body>
     </html>

@@ -1,33 +1,30 @@
-'use client';
-
-import { useState } from 'react';
-import { portfolioData } from '@/data';
-import Hero from '@/components/sections/Hero';
-import Projects from '@/components/sections/Projects';
-import ProgrammingLanguage from '@/components/sections/ProgrammingLanguage';
-import Timeline from '@/components/sections/Timeline';
-import Achievements from '@/components/sections/Achievements';
-import Learning from '@/components/sections/Learning';
-import Research from '@/components/sections/Research';
-import Challenge from '@/components/sections/Challenge';
-import About from '@/components/sections/About';
+import { portfolioData as d } from '@/data';
 import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
+import Hero from '@/components/Hero';
+import Evidence from '@/components/Evidence';
+import Janus from '@/components/Janus';
+import Work from '@/components/Work';
+import Statement from '@/components/Statement';
+import Journey from '@/components/Journey';
+import Learning from '@/components/Learning';
+import Direction from '@/components/Direction';
+import Contact from '@/components/Contact';
 
 export default function Home() {
   return (
-    <main className="bg-bg">
+    <>
       <Navigation />
-      <Hero data={portfolioData.hero} now={portfolioData.now} />
-      <Challenge challenge={portfolioData.challenge} />
-      <Projects projects={portfolioData.projects} />
-      <ProgrammingLanguage data={portfolioData.programmingLanguage} />
-      <Timeline timeline={portfolioData.timeline} />
-      <Achievements achievements={portfolioData.achievements} />
-      <Learning learning={portfolioData.learning} />
-      <Research research={portfolioData.research} />
-      <About about={portfolioData.about} />
-      <Footer social={portfolioData.social} />
-    </main>
+      <main id="main">
+        <Hero data={d.hero} now={d.now} />
+        <Evidence achievements={d.achievements} projects={d.projects} />
+        <Janus />
+        <Work projects={d.projects} language={d.programmingLanguage} />
+        <Statement />
+        <Journey timeline={d.timeline} />
+        <Learning learning={d.learning} />
+        <Direction research={d.research} challenge={d.challenge} />
+      </main>
+      <Contact social={d.social} />
+    </>
   );
 }

@@ -1,70 +1,68 @@
 'use client';
 
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import Link from 'next/link';
+
+const links = [
+  { href: '#evidence', label: 'Evidence' },
+  { href: '#janus', label: 'Janus' },
+  { href: '#work', label: 'Work' },
+  { href: '#journey', label: 'Journey' },
+  { href: '#learning', label: 'Learning' },
+  { href: '#contact', label: 'Contact' },
+];
 
 export default function Navigation() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const links = [
-    { href: '#building', label: 'Building' },
-    { href: '#language', label: 'Language' },
-    { href: '#timeline', label: 'Timeline' },
-    { href: '#achievements', label: 'Achievements' },
-    { href: '#research', label: 'Research' },
-    { href: '#about', label: 'About' },
-  ];
+  const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 w-full bg-bg/80 backdrop-blur-sm border-b border-border z-50">
-      <div className="container-main flex justify-between items-center py-4">
-        <div className="font-bold text-lg">
-          <Link href="/" className="hover:opacity-70 transition-opacity">
-            Spandan
-          </Link>
-        </div>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
+      <a
+        href="#main"
+        className="absolute left-4 top-[-100px] rounded bg-ink px-4 py-2 text-paper focus:top-3"
+      >
+        Skip to content
+      </a>
+      <nav aria-label="Primary" className="wrap flex h-16 items-center justify-between">
+        <a href="#top" className="display text-xl font-semibold no-underline">
+          Spandan Parakh
+        </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex gap-8">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-text-secondary hover:text-text transition-colors"
-            >
-              {link.label}
-            </a>
+        <ul className="hidden gap-8 md:flex">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} className="label text-muted no-underline hover:text-ink">
+                {l.label}
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
+          type="button"
+          className="label flex min-h-[44px] items-center rounded-full border-2 border-ink px-4 md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen(!open)}
         >
-          {isOpen ? <X size={20} /> : <Menu size={20} />}
+          {open ? 'Close' : 'Menu'}
         </button>
+      </nav>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="absolute top-full left-0 right-0 bg-bg border-b border-border md:hidden">
-            <div className="container-main py-4 flex flex-col gap-4">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm text-text-secondary hover:text-text transition-colors"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
+      {open && (
+        <ul id="mobile-menu" className="wrap border-t border-line bg-paper pb-4 md:hidden">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="display block py-3 text-2xl no-underline"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
   );
 }

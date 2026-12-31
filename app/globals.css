@@ -3,91 +3,86 @@
 @import 'tailwindcss/utilities';
 
 @layer base {
-  :root {
-    --background: #FAFAFA;
-    --foreground: #1A1A1A;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
-
   body {
-    @apply bg-bg text-text antialiased;
-    font-feature-settings: 'rlig' 1, 'calt' 1;
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
   }
-
   a {
-    @apply text-text underline-offset-4 hover:underline transition-colors;
+    @apply underline-offset-4;
   }
-
-  button {
-    @apply transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  :focus-visible {
+    outline: 3px solid #B8391A;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: #14110F;
+    color: #F3EEE4;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @layer components {
-  .container-main {
-    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-12;
+  }
+  .label {
+    @apply text-[0.72rem] font-semibold uppercase tracking-[0.16em];
+  }
+  .display {
+    @apply font-display;
+    letter-spacing: -0.012em;
+    font-variation-settings: 'opsz' 144;
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-7 text-[0.95rem] font-semibold no-underline transition-transform duration-200 hover:-translate-y-0.5;
+  }
+  .btn-solid {
+    @apply bg-ink text-paper hover:bg-ember;
+  }
+  .btn-line {
+    @apply border-2 border-ink text-ink hover:bg-ink hover:text-paper;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.68rem] font-bold uppercase tracking-[0.12em];
+  }
+  .chip-verified {
+    @apply border-verified text-verified;
+  }
+  .chip-documented {
+    @apply border-ink text-ink;
+  }
+  .chip-progress {
+    @apply border-amber bg-amber/10 text-amber;
+  }
+  .chip-aspiration {
+    @apply border-dashed border-muted text-muted;
   }
 
-  .heading-1 {
-    @apply text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight;
+  /* Scroll reveal: only hidden when JS is present, never for reduced motion */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-
-  .heading-2 {
-    @apply text-3xl sm:text-4xl font-bold tracking-tight;
+  .js .reveal.in {
+    opacity: 1;
+    transform: none;
   }
-
-  .heading-3 {
-    @apply text-2xl sm:text-3xl font-semibold tracking-tight;
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
-
-  .text-muted {
-    @apply text-text-secondary;
-  }
-
-  .text-subtle {
-    @apply text-text-tertiary;
-  }
-
-  .border-subtle {
-    @apply border border-border;
-  }
-
-  .bg-card {
-    @apply bg-bg-secondary border-subtle rounded-lg;
-  }
-
-  .button-primary {
-    @apply px-6 py-3 bg-accent text-white rounded-lg font-medium hover:opacity-90 transition-opacity;
-  }
-
-  .button-secondary {
-    @apply px-6 py-3 border-subtle rounded-lg font-medium hover:bg-bg-secondary transition-colors;
-  }
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Selection color */
-::selection {
-  @apply bg-accent text-white;
-}
-
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-bg;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-text-tertiary rounded-lg;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-text-secondary;
 }
