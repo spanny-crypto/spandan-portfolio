@@ -1,5 +1,5 @@
 export const siteConfig = {
-  url: 'https://spandanparakh.netlify.app',
+  url: 'https://founder.autonogroup.com',
   fullName: 'Spandan Parakh',
   email: 'founder@autonogroup.com',
   photo: '/spandan.jpg',
